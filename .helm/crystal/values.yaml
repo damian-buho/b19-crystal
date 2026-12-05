@@ -13,7 +13,7 @@ projectfile:
     # primary ref of org.projectfile.sinks
     repository: docker.io/damianbuho/b19-crystal
     # identity.version
-    tag: 0.10.12
+    tag: 0.11.0
     digest: ""
   # implicit unit
   shape: singleton

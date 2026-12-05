@@ -10,8 +10,8 @@ apiVersion: v2
 name: crystal
 description: Community-maintained distribution of Crystal based on B19/Ubuntu
 type: application
-version: 0.10.12
-appVersion: 0.10.12
+version: 0.11.0
+appVersion: 0.11.0
 kubeVersion: '>=1.30.0-0'
 sources:
   - https://github.com/damian-buho/b19-crystal
@@ -28,5 +28,5 @@ dependencies:
 annotations:
   artifacthub.io/images: |
     - name: crystal
-      image: docker.io/damianbuho/b19-crystal:0.10.12
+      image: docker.io/damianbuho/b19-crystal:0.11.0
   artifacthub.io/license: MIT
