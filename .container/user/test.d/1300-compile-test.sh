@@ -9,7 +9,8 @@
   # shellcheck source=/dev/null
   . b19-i18n
 
-  TESTDIR=$(mktemp -d)
+  TESTDIR="$(mktemp -d -p "${B19_HOME}")"
+  trap 'rm -rf "${TESTDIR}"' EXIT
 
   # crystal build
   CRYSTAL_VERSION=$(crystal --version | head -n1 | grep -oP '\d+(?:\.\d+)+')
@@ -21,5 +22,3 @@
   # crystal eval
   crystal eval "puts \"ok\""
   b19-log good "CRYSTAL" "$(_p "crystal-%s eval test passed" "${CRYSTAL_VERSION}")"
-
-  rm -rf "${TESTDIR}"

@@ -9,7 +9,8 @@
   # shellcheck source=/dev/null
   . b19-i18n
 
-  TESTDIR=$(mktemp -d)
+  TESTDIR="$(mktemp -d -p "${B19_HOME}")"
+  trap 'rm -rf "${TESTDIR}"' EXIT
   mkdir --parents "${TESTDIR}/src"
   printf 'name: stdlib\nversion: 0.0.0\n' > "${TESTDIR}/shard.yml"
 
@@ -52,5 +53,3 @@ EOF
     fi
     b19-log good "CRYSTAL" "$(_p "stdlib link test with static %s passed" "${static}")"
   done
-
-  rm -rf "${TESTDIR}"
